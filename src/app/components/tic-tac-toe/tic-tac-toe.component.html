@@ -1,0 +1,59 @@
+<div class="game-container">
+  <div class="main-layout">
+    <!-- Игровая карточка -->
+    <mat-card class="game-card">
+      <mat-card-header>
+        <mat-card-title>Крестики-нолики</mat-card-title>
+      </mat-card-header>
+      <!-- Форма для имен игроков -->
+      <div class="form-section">
+        <form [formGroup]="playerForm" class="player-form">
+          <mat-form-field appearance="outline">
+            <mat-label>Игрок X</mat-label>
+            <input matInput formControlName="playerX" />
+          </mat-form-field>
+          <mat-form-field appearance="outline">
+            <mat-label>Игрок O</mat-label>
+            <input matInput formControlName="playerO" />
+          </mat-form-field>
+        </form>
+      </div>
+
+      <div class="board">
+        <div *ngFor="let row of service.getBoard(); let i = index" class="board-row">
+          <div
+            *ngFor="let cell of row; let j = index"
+            class="cell"
+            [class.disabled]="cell !== null || (service.gameOver$ | async)"
+            (click)="onCellClick(i, j)">
+            <span>{{ getSymbol(cell) }}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button mat-raised-button color="primary" (click)="onReset()"> Новая игра</button>
+      </div>
+    </mat-card>
+
+    <!-- Счётчик справа -->
+    <mat-card class="score-card">
+      <mat-card-header>
+        <mat-card-title>Счёт</mat-card-title>
+      </mat-card-header>
+      <mat-card-content class="score-content">
+        <div class="score-row">
+          <span class="player-label">{{'Игрок X' }}:</span>
+          <span class="score-value">{{ (score$ | async)?.X }}</span>
+        </div>
+        <div class="score-row">
+          <span class="player-label">{{ 'Игрок O' }}:</span>
+          <span class="score-value">{{ (score$ | async)?.O }}</span>
+        </div>
+      </mat-card-content>
+      <div class="score-controls">
+        <button mat-stroked-button color="primary" (click)="onResetScore()">Сбросить счёт</button>
+      </div>
+    </mat-card>
+  </div>
+</div>

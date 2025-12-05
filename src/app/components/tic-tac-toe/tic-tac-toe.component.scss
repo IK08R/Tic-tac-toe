@@ -1,0 +1,167 @@
+
+.game-container { //главный фон и центрирвание
+  display: flex;
+  justify-content: center;
+  padding: 24px;
+  min-height: 100vh;
+  box-sizing: border-box;
+  background: linear-gradient(135deg, #b2f2f2 0%, #80deea 100%);
+}
+
+.main-layout { //расположение
+  display: flex;
+  gap: 24px;
+  max-width: 800px;
+  width: 100%;
+
+}
+
+.game-card, //стили карточек
+.score-card {
+  padding: 20px;
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+  background: #1e2a38;
+  color: #ffcc80;
+}
+ //размеры карточек
+.game-card { //игра
+  width: auto;
+  max-width: 420px;
+  flex: none;
+}
+
+.score-card { //счетчик
+  width: 220px;
+  flex: none;
+
+}
+
+.form-section {  // для ввода имен
+  margin: 12px 0 16px;
+}
+
+.player-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+  //Кастом материал
+.mat-mdc-form-field {
+  flex: 1;
+  min-width: 120px;
+
+  .mat-mdc-form-field-wrapper {
+    border: 2px solid #ff9800 !important;
+    border-radius: 8px !important;
+    padding: 8px !important;
+    background: #2c3e50 !important;
+  }
+
+  .mat-mdc-form-field-infix {
+    color: #ffcc80 !important;
+    padding: 0 !important;
+    min-height: 24px !important;
+  }
+
+  .mat-mdc-form-field-label {
+    color: #ffcc80 !important;
+    margin-left: 4px !important;
+  }
+
+  &:focus-within {
+    .mat-mdc-form-field-wrapper {
+      border-color: #fb8c00 !important;
+    }
+  }
+}
+
+.board {  //доска
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin: 16px 0;
+  max-width: 300px;
+  width: 100%;
+}
+
+.board-row {
+  display: contents;
+}
+
+.cell {  //клетки
+  position: relative;
+  background: #2c3e50;
+  border: 2px solid #3498db;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  color: #3498db;
+  font-weight: bold;
+
+  &::before { //квадратные
+    content: '';
+    display: block;
+    padding-top: 100%;
+  }
+
+  span {  //центрирование текста
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 2.8rem;
+  }
+
+  &:hover:not(.disabled) {  //ховер и отключение
+    background: #34495e;
+    transform: scale(1.03);
+    border-color: #2980b9;
+  }
+
+  &.disabled {
+    cursor: default;
+    opacity: 0.8;
+  }
+}
+
+.controls, //кнопки заголовки
+.score-controls {
+  text-align: center;
+  margin-top: 16px;
+}
+
+mat-card-title { //центрирование кнопок
+  text-align: center;
+  font-size: 1.6rem;
+  color: #3498db;
+  font-weight: 600;
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+}
+
+.score-content {
+  margin: 16px 0;
+}
+
+.score-row { //счетчик
+  display: flex;
+  justify-content: space-between;
+  margin: 10px 0;
+  font-size: 1.15rem;
+  font-weight: 500;
+}
+
+.player-label {
+  color: #ffcc80;
+}
+
+.score-value {
+  color: #3498db;
+  font-weight: 600;
+}
